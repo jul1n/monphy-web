@@ -1,0 +1,22 @@
+{
+  "name": "MonPhy - Suivi Physiologique",
+  "short_name": "MonPhy",
+  "description": "Planification de régime et suivi physiologique intelligent.",
+  "start_url": "/monphy-web/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/monphy-web/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/monphy-web/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

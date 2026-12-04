@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://jul1n.github.io/monphy-web/sitemap.xml
