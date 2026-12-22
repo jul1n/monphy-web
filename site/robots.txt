@@ -1,4 +1,5 @@
 User-Agent: *
 Allow: /
+Disallow: /monphy-web/login/
 
 Sitemap: https://jul1n.github.io/monphy-web/sitemap.xml

@@ -1,3 +1,6 @@
-:HL["/monphy-web/_next/static/css/66da8a8ec379271e.css","style"]
-:HL["/monphy-web/_next/static/css/d00d2c3c54e8c69c.css","style"]
-0:{"buildId":"oEJOlv28pT4OlOoN6U8Gc","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"foods","paramType":null,"paramKey":"foods","hasRuntimePrefetch":false,"slots":{"children":{"name":"slug","paramType":"d","paramKey":"saumon_cru","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+:HL["/monphy-web/_next/static/css/f8e36f335fbe255f.css","style"]
+:HL["/monphy-web/_next/static/css/5edf9dc2941659fc.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"saumon_cru","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"foods","h":96,"c":"$Q2"}]]
+0:{"b":"CMdgj2auHme9gVNH0LpMO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
