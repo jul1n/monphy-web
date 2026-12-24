@@ -1,6 +1,6 @@
 :HL["/monphy-web/_next/static/css/f8e36f335fbe255f.css","style"]
-:HL["/monphy-web/_next/static/css/5edf9dc2941659fc.css","style"]
+:HL["/monphy-web/_next/static/css/3d629fad39071dce.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"chloride","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"vitamins","h":96,"c":"$Q2"}]]
-0:{"b":"CMdgj2auHme9gVNH0LpMO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"pUDe7ROnxe9SOO1bKXBpA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
