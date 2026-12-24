@@ -9,3 +9,7 @@ Déploiement automatique par GitHub Actions à chaque envoi sur main.
 ## Régénérer le site
 
 Depuis jul1n/Fit, avec `NEXT_BASE_PATH=/monphy-web`, `NEXT_SITE_ORIGIN=https://jul1n.github.io` et les deux variables publiques Supabase, lancer `npm run build`, puis copier `out/` dans `site/` sans `.htaccess`. Conserver `site/.nojekyll` et `site/sw.js`.
+
+## Licence
+
+Le code est sous [licence MIT](LICENSE). Les bibliothèques et les données nutritionnelles de tiers gardent leurs propres conditions.
