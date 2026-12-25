@@ -1,6 +1,6 @@
 :HL["/monphy-web/_next/static/css/f8e36f335fbe255f.css","style"]
-:HL["/monphy-web/_next/static/css/3d629fad39071dce.css","style"]
+:HL["/monphy-web/_next/static/css/e6c762d651b699fe.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"noix_grenoble","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"foods","h":96,"c":"$Q2"}]]
-0:{"b":"j2CPDFG1NEOU89j3KkuCC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"SzhIrYNIuoZTHypyVhvAA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

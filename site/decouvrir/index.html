@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MonPhy : toute une journée de repas sur la table</title>
+<meta name="description" content="Posez de vrais aliments dans l’assiette, réglez votre profil : MonPhy calcule les besoins du jour et ajuste les portions. Gratuit, sans compte.">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="../icon-192.png" type="image/png">
+<link rel="canonical" href="https://jul1n.github.io/monphy-web/decouvrir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MonPhy : toute une journée de repas sur la table">
+<meta property="og:description" content="Posez, retirez, réglez : les portions et les repères du jour se recalculent sous vos yeux.">
+<meta property="og:url" content="https://jul1n.github.io/monphy-web/decouvrir/">
+<meta property="og:image" content="https://jul1n.github.io/monphy-web/decouvrir/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("monphy-decouvrir-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}</script>
+<link rel="preload" href="titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<a class="saut" href="#table">Aller à la table</a>
+<header>
+  <a class="marque" href="../">MonPhy<span>.</span></a>
+  <nav aria-label="Navigation principale">
+    <a class="large" href="#calcul">Le calcul</a>
+    <a class="large" href="#releve">Le relevé</a>
+    <button type="button" id="theme" hidden>Thème sombre</button>
+    <a class="ouvrir" href="../dashboard/">Ouvrir MonPhy</a>
+  </nav>
+</header>
+<main>
+  <div class="recit" id="recit">
+    <div class="scene" id="scene">
+      <img class="repli" src="repli.webp" width="1200" height="800" alt="Une assiette vue de haut, garnie de saumon, d’œufs, de riz, de lentilles, de patate douce, de brocoli, d’avocat, de kiwi et d’amandes, sur une table en bois">
+      <div id="etiquettes" aria-hidden="true"></div>
+    </div>
+
+    <section class="plan" id="table" aria-labelledby="titre">
+      <div class="fiche" id="fiche">
+        <h1 id="titre">Toute une journée sur la table.</h1>
+        <p class="geste avec-js">Attrapez un aliment, posez-le dans l’assiette ou sortez-le. MonPhy recompte tout.</p>
+        <p class="sans-js">Cette table se manipule avec JavaScript. Sans lui, la suite de la page explique le calcul sur un exemple.</p>
+      </div>
+      <div class="ticket avec-js" id="ticket">
+        <p class="total"><strong id="kcal">–</strong> <span id="kcal-cible"></span></p>
+        <p id="atteintes"></p>
+        <p class="manque" id="manque"></p>
+        <button type="button" class="plein" id="equilibrer">Équilibrer les portions</button>
+      </div>
+      <div class="carte avec-js" id="carte" hidden>
+        <p class="nom"><strong id="carte-nom"></strong> <button type="button" id="carte-fermer" aria-label="Fermer la fiche de l’aliment">✕</button></p>
+        <p id="carte-valeurs"></p>
+        <div class="doses"><button type="button" id="moins">−</button><output id="carte-g"></output><button type="button" id="plus">+</button><button type="button" id="basculer">Sortir</button></div>
+      </div>
+      <div class="pupitre avec-js" id="pupitre">
+        <div class="garde" role="group" aria-label="Aliments : un appui pose ou retire" id="garde"></div>
+        <div class="reglages">
+          <label class="glisse"><span>Poids <output id="v-poids"></output></span><input type="range" data-lie="poids" min="45" max="130" step="1"></label>
+          <label class="glisse"><span>Taille <output id="v-taille"></output></span><input type="range" data-lie="taille" min="145" max="205" step="1"></label>
+          <label class="glisse"><span>Âge <output id="v-age"></output></span><input type="range" data-lie="age" min="18" max="90" step="1"></label>
+          <label class="choix"><span>Sexe</span><select data-lie="sexe"><option value="femme">Femme</option><option value="homme">Homme</option></select></label>
+          <label class="choix"><span>Activité</span><select data-lie="activite"></select></label>
+          <label class="choix"><span>Objectif</span><select data-lie="objectif"><option value="perte">Perte</option><option value="maintien">Maintien</option><option value="prise">Prise</option></select></label>
+        </div>
+        <p class="avis">Estimation pour adultes, à titre d’information : <strong>ce n’est pas un avis médical</strong>. <a href="#limites">Limites</a></p>
+      </div>
+    </section>
+
+    <section id="calcul" aria-label="Le calcul, étape par étape">
+      <div class="etape"><div class="papier">
+        <h2>D’abord, ce que le corps dépense au repos</h2>
+        <p>L’assiette se vide, puis revient à <strong data-v="repos">1 419 kcal</strong> : c’est la dépense d’une journée allongée, selon l’équation de Mifflin-St Jeor.</p>
+        <p class="formule" id="formule">10 × 68 kg + 6,25 × 172 cm − 5 × 35 ans − 161</p>
+      </div></div>
+      <div class="etape"><div class="papier">
+        <h2>On bouge, l’assiette se remplit</h2>
+        <p>Le repos est multiplié par l’activité : <span data-v="repos">1 419</span> × <span data-v="facteur">1,375</span> = <strong data-v="depense">1 951 kcal</strong>.</p>
+        <label class="glisse avec-js"><span>Activité : <output id="v-activite"></output></span><input type="range" id="activite-2" min="0" max="5" step="1"></label>
+      </div></div>
+      <div class="etape"><div class="papier">
+        <h2>L’objectif décale la cible</h2>
+        <p>Fourchette du jour : <strong data-v="fourchette">1 853 à 2 049 kcal</strong>. En perte, elle ne descend jamais sous la dépense de repos plus 50 kcal.</p>
+        <div class="trio avec-js" role="group" aria-label="Objectif"><button type="button" data-objectif="perte">Perte</button><button type="button" data-objectif="maintien">Maintien</button><button type="button" data-objectif="prise">Prise</button></div>
+        <p class="note avec-js" id="note-perte" hidden>Avec cette taille et ce poids, l’objectif « Perte » n’est pas proposé ici (IMC sous 18,5).</p>
+      </div></div>
+      <div class="etape"><div class="papier">
+        <h2>Trois familles, trois arcs</h2>
+        <p>Chaque aliment rejoint la famille qui lui donne le plus d’énergie. Un arc plein sur le bord de l’assiette, c’est la cible du jour.</p>
+        <p>Le saumon va chez les lipides : pour 100 g, ses 13 g de gras apportent 117 kcal, ses 20 g de protéines 80.</p>
+        <ul class="familles">
+          <li class="p"><span>Protéines</span> <b data-v="proteines">129 g sur 143</b></li>
+          <li class="g"><span>Glucides</span> <b data-v="glucides">191 g sur 174</b></li>
+          <li class="l"><span>Lipides</span> <b data-v="lipides">94 g sur 76</b></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section id="apports" aria-label="Qui apporte quoi">
+      <div class="etape"><div class="papier" data-nutriment="vitC">
+        <h2>Qui apporte la vitamine C ?</h2>
+        <p>Plus un aliment monte, plus sa part est grande. <span class="qui">Brocoli 49 %, Kiwi 43 %, Patate douce 6 %. Total : 419 mg pour une cible de 75.</span></p>
+      </div></div>
+      <div class="etape"><div class="papier" data-nutriment="iron">
+        <h2>Et le fer ?</h2>
+        <p>Les mêmes portions, un autre classement. <span class="qui">Lentilles 40 %, Œufs 24 %, Amandes 12 %. Total : 18,4 mg pour une cible de 18.</span></p>
+      </div></div>
+      <div class="etape"><div class="papier" data-nutriment="vitD">
+        <h2>La vitamine D tient à peu de chose</h2>
+        <p>Retirez l’aliment le plus haut et regardez ce qu’il reste. <span class="qui">Saumon 85 %, Œufs 15 %. Total : 29,6 µg pour une cible de 15.</span></p>
+        <button type="button" class="avec-js" id="retirer-haut"></button>
+      </div></div>
+      <div class="etape"><div class="papier" data-nutriment="calcium" id="libre">
+        <h2>À vous de choisir</h2>
+        <label class="choix avec-js"><span>Nutriment</span><select id="nutriment"></select></label>
+        <p class="avec-js"><span class="qui"></span></p>
+        <p class="sans-js">MonPhy suit de la même façon les vitamines, les minéraux et les acides gras.</p>
+      </div></div>
+    </section>
+  </div>
+
+  <section class="page" id="releve" aria-labelledby="t-releve">
+    <div class="entete"><h2 id="t-releve">Le relevé de la journée</h2><p>Le trait marque la cible. Au-delà de 200 %, la barre s’arrête.</p></div>
+    <p class="sans-js">Le relevé complet s’affiche avec JavaScript.</p>
+    <ul class="barres avec-js" id="barres"></ul>
+    <p class="note">Sel et boissons ne sont pas sur la table : le sodium et le chlorure restent donc bas. Un total est un minimum quand un aliment n’a pas de valeur connue.</p>
+  </section>
+
+  <section class="page double" id="limites" aria-labelledby="t-limites">
+    <div>
+      <h2 id="t-limites">Ce que cette page ne dit pas</h2>
+      <p><strong>MonPhy ne remplace pas un avis médical.</strong> Les formules donnent une moyenne pour des adultes. Elles ne conviennent pas à une grossesse, à une maladie, à un trouble alimentaire ni à un enfant : parlez-en à un médecin ou à un diététicien.</p>
+      <p>La cible de protéines de MonPhy est pensée pour la pratique sportive ; elle dépasse les repères de la population générale.</p>
+      <p>Ici, une recherche rapide règle les portions avec les mêmes contraintes que l’application, qui les résout avec un moteur exact. Aucun réglage ne quitte cette page.</p>
+    </div>
+    <div class="suite">
+      <h2>La vraie table est plus grande</h2>
+      <p>Une centaine d’aliments, des menus pour la semaine, une liste de courses. Gratuit et sans compte ; vos données restent dans votre navigateur.</p>
+      <p><a class="plein" href="../dashboard/">Ouvrir MonPhy</a> <a href="../methodologie/">Lire la méthode</a></p>
+    </div>
+  </section>
+
+  <section class="page" id="credits" aria-labelledby="t-credits">
+    <h2 id="t-credits">Vraies photos, vraies valeurs</h2>
+    <p>Valeurs moyennes de la base publique de MonPhy, saisies d’après Ciqual ; vitamines et minéraux manquants complétés par la <a href="https://doi.org/10.57745/RDMHWY">Table Ciqual 2025</a> (Anses, licence Etalab 2.0).</p>
+    <p>Photos de Wikimedia Commons, détourées, recadrées et ajustées en lumière. Les versions modifiées des photos CC BY-SA gardent leur licence d’origine.</p>
+    <!--CREDITS--><ul class="credits">
+      <li><img src="photos/saumon.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Saumon</strong> : <a href="https://commons.wikimedia.org/wiki/File:Atlantic_Salmon.png">Atlantic Salmon.png</a>, Robpedia at English Wikipedia, domaine public</span></li>
+      <li><img src="photos/oeuf1.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Œufs</strong> : <a href="https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg">Boiled Egg - Crossection.jpg</a>, Ramesh NG, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></span></li>
+      <li><img src="photos/riz.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Riz</strong> : <a href="https://commons.wikimedia.org/wiki/File:Boiled_rice.jpg">Boiled rice.jpg</a>, Afifa Afrin, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/lentilles.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Lentilles</strong> : <a href="https://commons.wikimedia.org/wiki/File:20260101_Cocka_na_Novy_rok.jpg">20260101 Cocka na Novy rok.jpg</a>, VANOCE2022, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></span></li>
+      <li><img src="photos/patate2.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Patate douce</strong> : <a href="https://commons.wikimedia.org/wiki/File:An_image_of_peeled_orange_fleshed_sweet_potatoe.jpg">An image of peeled orange fleshed sweet potatoe.jpg</a>, Advent Favour, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/brocoli1.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Brocoli</strong> : <a href="https://commons.wikimedia.org/wiki/File:Broccoli_geputzt_und_geschnitten.jpg">Broccoli geputzt und geschnitten.jpg</a>, Burkhard Mücke, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/avocat.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Avocat</strong> : <a href="https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg">Avocado Hass - single and halved.jpg</a>, Ivar Leidus, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/kiwi.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Kiwi</strong> : <a href="https://commons.wikimedia.org/wiki/File:Kiwifruit_cutopen.jpg">Kiwifruit cutopen.jpg</a>, Muffet / liz west, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></span></li>
+      <li><img src="photos/amande3.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Amandes</strong> : <a href="https://commons.wikimedia.org/wiki/File:Almond_diet.jpg">Almond diet.jpg</a>, Gausanchennai, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/pain.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Pain</strong> : <a href="https://commons.wikimedia.org/wiki/File:Boterham_0205.jpg">Boterham 0205.jpg</a>, Vijverln at Dutch Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></li>
+      <li><img src="photos/orange.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Orange</strong> : <a href="https://commons.wikimedia.org/wiki/File:Orange_sliced_on_white_background.jpg">Orange sliced on white background.jpg</a>, Paolo Neo, domaine public</span></li>
+      <li><img src="photos/fraise.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Fraise</strong> : <a href="https://commons.wikimedia.org/wiki/File:Strawberries-1239306.jpg">Strawberries-1239306.jpg</a>, Robert Owen-Wahl (Meditations), <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></span></li>
+      <li><img src="photos/banane.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Banane</strong> : <a href="https://commons.wikimedia.org/wiki/File:Banane_(27747972075).jpg">Banane (27747972075).jpg</a>, Theo Crazzolara, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></span></li>
+      <li><img src="photos/comte2.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Comté</strong> : <a href="https://commons.wikimedia.org/wiki/File:Comt%C3%A9_de_degustation.jpg">Comté de degustation.jpg</a>, Arnaud 25, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span></li>
+      <li><img src="photos/table.webp" alt="" width="58" height="58" loading="lazy"><span><strong>Table</strong> : <a href="https://commons.wikimedia.org/wiki/File:Cagettes.jpg">Cagettes.jpg</a>, Clara.Hoke, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></span></li>
+    </ul><!--/CREDITS-->
+  </section>
+</main>
+<footer><a href="../">Accueil</a> <a href="../confidentialite/">Confidentialité</a> <a href="CREDITS.md">Crédits</a> <a href="vendor/three-LICENSE.txt">Licence de Three.js</a></footer>
+<p class="lecture" id="annonce" role="status"></p>
+</body>
+</html>
